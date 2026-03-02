@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jquery</title>
+    <style>
+        h1,h2{
+            text-align:center;
+        }
+
+        div{
+            width:80%;
+            margin:0 auto 20px auto;
+            padding:20px;
+            border:3px solid plum;
+        }
+
+        p{
+            padding:5px;
+        }
+
+        .yo{
+            text-align:center;
+        }
+
+        .loremipsum{
+            background:#369;
+            color:white;
+            text-align: center;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            $('#btn0').on('click', function(){
+                alert('Hello!');
+            })
+
+            $('#btn00').on('click', hello);
+            function hello(){
+                alert('Hello 2!');
+            }
+
+            //Change text and color in demo1 elem
+            $('#btn1').on('click', function(){
+                $('#demo1').html('Content changed!');
+                $('#demo1').css('color', 'red');
+                $('#demo1').css('background-color', 'yellow');
+                $('#demo1').css('font-family', 'Impact');
+            })
+
+            var demo1IH  = $('#demo1').html();
+            var demo1SC  = $('#demo1').css('color');
+            var demo1SBC = $('#demo1').css('background-color');
+            var demo1FF  = $('#demo1').css('font-family');
+            $('#btn1undo').on('click', function(){
+                $('#demo1').html(demo1IH);
+                $('#demo1').css('color', demo1SC);
+                $('#demo1').css('background-color', demo1SBC);
+                $('#demo1').css('font-family', demo1FF);
+            })
+
+
+            $('#demo2').on('mouseover', function(){
+                $(this).attr('src', 'images/image2.png');
+            })
+
+            $('#demo2').on('mouseout', function(){
+                $(this).attr('src', 'images/image2.png');
+            })
+
+            $('#hide_btn').on('click', function(){
+                //$('#loremipsum').css('display', 'none');
+                //$('#loremipsum').hide();
+                $('#loremipsum').fadeOut();
+            })
+
+            $('#show_btn').on('click', function(){
+                //$('#loremipsum').css('display', 'block');
+                //$('#loremipsum').show();
+                $('#loremipsum').fadeIn();
+            })
+
+            $('#toggle_btn').on('click', function(){
+                let status = $('#loremipsum').css('display');
+                if( status == 'none' ){
+                    $('#loremipsum').fadeIn();
+                }
+                else {
+                    $('#loremipsum').fadeOut();
+                }
+                //$('#loremipsum').fadeToggle();
+            })
+
+
+            $('#btn4').on('click', function(){
+                
+                var content = ''; 
+                var line    = '';
+                for(var i=1;i<=10;i++){
+                    line ='Hello ' + i + '<br>'; 
+                    content += line;
+                }   
+
+                $('#container').empty();
+                $('#container').append('<p>');
+                $('#container p').append(content);
+
+            })
+
+        })
+    </script>
+</head>
+<body>
+    <h1> JS Intro </h1>
+    <div>
+        <h2> Event calls </h2>
+        <button id="btn0"> click me </button>
+        <button id="btn00"> click me too </button>
+    </div>
+
+    <div>
+        <h2> Change paragraph style and contents </h2>
+        <p id="demo1">This is demo1 text</p>
+        <button id="btn1">Change text and color</button>
+        <button id="btn1undo">Undo</button>
+    </div>
+
+
+    <div class="yo">
+        <h2> Rollover image </h2>
+        <img src="images/image1.png" width="150" id="demo2">
+    </div>
+
+
+    <div>
+        <h2> Hide / Show elements </h2>
+
+        <div id="loremipsum" class="loremipsum">
+            <p> Text lorem ipsum </p>
+            <img src="images/image2.png" width="250"> 
+            <p> Text lorem ipsum </p>
+        </div>
+
+        <button id="hide_btn"> Hide </button>
+        <button id="show_btn"> Show </button>
+        <button id="toggle_btn"> Toggle </button>
+
+    </div>
+
+
+    <div>
+		<h2> Create and append element  </h2>
+		<div id="container"></div>
+		<button id="btn4"> 
+            Create and append element 
+        </button>
+	</div>
+
+    </body>
+    </html>
